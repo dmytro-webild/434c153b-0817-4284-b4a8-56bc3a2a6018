@@ -1,3 +1,4 @@
+import { useState } from "react";
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
@@ -8,11 +9,13 @@ import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
 
 export default function HomePage() {
+  const [loaderComplete, setLoaderComplete] = useState(false);
+
   return (
     <>
       <ScrollToneBackdrop />
 
-      <LoaderRingProgress />
+      <LoaderRingProgress onComplete={() => setLoaderComplete(true)} />
 
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
@@ -20,6 +23,7 @@ export default function HomePage() {
           videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797306751968-evw3kcyn.mp4"
           posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
           productImageAlt="Hypercar front view commercial sequence at twilight"
+          loaderComplete={loaderComplete}
         />
       </div>
 
@@ -114,7 +118,6 @@ export default function HomePage() {
               features: [
                 "Complete Ad Suite",
                 "16:9 And 9:16 Cuts",
-                "Commander Annie AI",
                 "Bespoke 3D Assets"
               ],
               button: {
@@ -229,10 +232,6 @@ export default function HomePage() {
             {
               label: "Turnaround",
               value: "24h cinematic concept delivery"
-            },
-            {
-              label: "AI Platform",
-              value: "Commander Annie Intelligence"
             }
           ]}
           nameLabel="Your Name"
