@@ -8,6 +8,9 @@ export default class ModelErrorBoundary extends Component<Props, { failed: boole
     return { failed: true };
   }
   componentDidCatch(error: Error) {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.add("model-failed");
+    }
     this.props.onError?.(error);
   }
   render() {

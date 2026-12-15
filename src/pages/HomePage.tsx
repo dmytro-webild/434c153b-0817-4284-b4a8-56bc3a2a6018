@@ -3,7 +3,6 @@ import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger
 import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
 import ProcessExplodedParts from "@/components/sections/features/ProcessExplodedParts";
 import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
-import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
@@ -12,30 +11,26 @@ import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
+      <ScrollToneBackdrop />
 
       <ModelStage
         src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
         scale={1.9}
       />
 
-      <LoaderRingProgress
-
-      />
+      <LoaderRingProgress />
 
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
-          title="AI REEL"
+          title="DIGIMADE CREATIVE"
           modelPose={{}}
-          colorLabel="Preset"
+          colorLabel="Agency Preset"
           items={[
             {
-              name: "Cinematic Gold"
+              name: "Cinematic 8K Gold"
             }
           ]}
-          modelLabel="Camera"
+          modelLabel="Camera System"
           model="8K-RAW"
           introDelay={2.6}
           media="model"
@@ -219,9 +214,10 @@ export default function HomePage() {
 
       <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
         <GallerySinglePart
-          counter="01 / 06"
-          title="Selected Works"
-          description="High-end cinematic commercial production showcasing dimensional storytelling and AI-powered visual craftsmanship."
+          counter="01 / 01"
+          title="95 AUTO CLUB"
+          script="Concept Reel"
+          description="Playable 95 Auto Club concept reel showcasing luxury automotive commercial production and high-end cinematic visual storytelling."
           model={{
             ry: 360,
             rz: -90,
@@ -236,45 +232,8 @@ export default function HomePage() {
             }
           }}
           media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/couple-stands-bugatti-lamborgini-somewhere-monte-carlo_1304-3910.jpg"
-          productImageAlt="Couple stands between Bugatti and Lamborgini somewhere in Monte Carlo"
-        />
-      </div>
-
-      <div id="testimonials" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="testimonials">
-        <TestimonialAxisCounter
-          items={[
-            {
-              quote: "DigiMade delivered a high-end cinematic commercial in under 24 hours. Phenomenal work!",
-              name: "Priya Morales",
-              role: "CEO, TechInnovate"
-            },
-            {
-              quote: "The atmospheric lighting and visual depth transformed our luxury brand campaign completely.",
-              name: "James Turner",
-              role: "Director, FashionLux"
-            },
-            {
-              quote: "Our campaign ROI increased by 4.2x within two weeks of launching our commercial.",
-              name: "Katie Hughes",
-              role: "Founder, VaneCo"
-            },
-            {
-              quote: "Immersive video and dramatic visuals made our brand commercial truly unforgettable.",
-              name: "Luke Carter",
-              role: "Brand Manager"
-            }
-          ]}
-          model={{
-            ry: 380,
-            rx: -15,
-            radius: 7,
-            scale: 0.75,
-            sm: {
-              radius: 9
-            }
-          }}
-          media="image"
+          productImageSrc="https://videos.pexels.com/video-files/8089523/8089523-sd_960_506_25fps.mp4"
+          productImageAlt="Playable 95 Auto Club sports car commercial concept reel"
         />
       </div>
 
@@ -290,22 +249,17 @@ export default function HomePage() {
           media="image"
           details={[
             {
-              label: "Studio",
-              value: "San Francisco, CA"
-            },
-            {
-              label: "Email",
-              value: "hello@digimade.tech",
-              href: "mailto:hello@digimade.tech"
-            },
-            {
-              label: "Direct Line",
-              value: "+1 (415) 890-2411",
-              href: "tel:+14158902411"
+              label: "Inquiry Inbox",
+              value: "hello@creative.digimade.tech",
+              href: "mailto:hello@creative.digimade.tech"
             },
             {
               label: "Turnaround",
               value: "24h cinematic concept delivery"
+            },
+            {
+              label: "AI Platform",
+              value: "Commander Annie Intelligence"
             }
           ]}
           nameLabel="Your Name"

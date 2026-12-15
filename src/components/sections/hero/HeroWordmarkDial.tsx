@@ -85,6 +85,10 @@ const HeroWordmarkDial = ({
         className,
       )}
     >
+      <p className="absolute top-[1.25rem] left-[var(--gutter)] z-30 text-[length:clamp(0.75rem,1.1vw,1rem)] font-mono uppercase tracking-[0.15em] text-accent lg:top-[2rem]">
+        YOUR BUSINESS. YOUR BRAND. YOUR NEXT COMMERCIAL.
+      </p>
+
       <motion.div
         initial={reduce ? false : { opacity: 0, scale: 1.5 }}
         animate={show({ opacity: 1, scale: 1 })}
@@ -153,8 +157,18 @@ const HeroWordmarkDial = ({
         <div
           data-model-anchor
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] -translate-x-1/2 -translate-y-1/2 lg:h-[calc(var(--dial)*0.66)] [[data-model-shape=long]_&]:top-[calc(50%+3.25rem)] [[data-model-shape=long]_&]:aspect-[2/1] [[data-model-shape=long]_&]:h-auto [[data-model-shape=long]_&]:w-[88vw] lg:[[data-model-shape=long]_&]:top-1/2 lg:[[data-model-shape=long]_&]:aspect-[5/8] lg:[[data-model-shape=long]_&]:h-[calc(var(--dial)*0.66)] lg:[[data-model-shape=long]_&]:w-auto"
-        />
+          className="pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] -translate-x-1/2 -translate-y-1/2 overflow-hidden lg:h-[calc(var(--dial)*0.66)] [[data-model-shape=long]_&]:top-[calc(50%+3.25rem)] [[data-model-shape=long]_&]:aspect-[2/1] [[data-model-shape=long]_&]:h-auto [[data-model-shape=long]_&]:w-[88vw] lg:[[data-model-shape=long]_&]:top-1/2 lg:[[data-model-shape=long]_&]:aspect-[5/8] lg:[[data-model-shape=long]_&]:h-[calc(var(--dial)*0.66)] lg:[[data-model-shape=long]_&]:w-auto"
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            src="https://videos.pexels.com/video-files/8089523/8089523-sd_960_506_25fps.mp4"
+            className="hidden size-full object-cover [.model-failed_&]:block pointer-events-auto"
+          />
+        </div>
       ) : (
         <WatchProductPhoto
           imageSrc={productImageSrc}

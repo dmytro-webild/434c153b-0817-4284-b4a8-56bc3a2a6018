@@ -795,8 +795,15 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
         camera={{ position: [0, 0, 10], fov: 25, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl, setDpr }) => {
-          if (!dpr) return;
           const ctx = gl.getContext();
+          if (!ctx) {
+            document.documentElement.classList.add("model-failed");
+            return;
+          }
+          gl.domElement?.addEventListener("webglcontextlost", () => {
+            document.documentElement.classList.add("model-failed");
+          });
+          if (!dpr) return;
           const info = ctx.getExtension("WEBGL_debug_renderer_info");
           const renderer = String(info ? ctx.getParameter(info.UNMASKED_RENDERER_WEBGL) : ctx.getParameter(ctx.RENDERER));
           if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) setDpr(0.5);
@@ -804,6 +811,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
         style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
       >
         <ModelErrorBoundary key={shape ?? src} onError={(error) => {
+          document.documentElement.classList.add("model-failed");
           ready();
           console.warn(`ModelStage: could not load ${shape ?? (model ? "code model" : src)}`, error);
         }}>
