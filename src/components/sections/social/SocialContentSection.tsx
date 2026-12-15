@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Volume2, VolumeX, Instagram, Film } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import BlurReveal from "@/components/kit/BlurReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -21,11 +20,9 @@ type SocialContentSectionProps = {
   className?: string;
 };
 
-const EASE = [0.19, 1, 0.22, 1] as const;
-
 export default function SocialContentSection({
   counter = "01 / 01",
-  label = "SOCIAL CONTENT",
+  label = "CAMPAIGN REEL & FEED POST",
   title = "Midnight Ignition",
   subtitle = "Concept Campaign",
   description = "Full social media commercial asset package, combining a high-impact vertical Reel with a refined feed post concept.",
@@ -36,8 +33,6 @@ export default function SocialContentSection({
   ctaHref = "#contact",
   className,
 }: SocialContentSectionProps) {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
   const [reelMuted, setReelMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -48,93 +43,66 @@ export default function SocialContentSection({
     }
   };
 
-  const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 12 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -10% 0px" },
-    transition: { duration: kit.slow, ease: EASE, delay },
-  });
-
-  const draw = (axis: "x" | "y", delay: number) => ({
-    initial: reduce ? false : axis === "x" ? { scaleX: 0 } : { scaleY: 0 },
-    whileInView: axis === "x" ? { scaleX: 1 } : { scaleY: 1 },
-    viewport: { once: true, margin: "0px 0px -10% 0px" },
-    transition: { duration: 1.6, ease: EASE, delay },
-  });
-
   return (
     <section
       aria-label={label}
-      className={cn(
-        "relative overflow-x-clip py-[var(--section-space)] text-foreground bg-background",
-        className
-      )}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
     >
-      {/* Structural Hairline Accent matching site style */}
-      <motion.div
-        aria-hidden="true"
-        {...draw("y", 0)}
-        className="pointer-events-none absolute inset-y-0 left-1/2 w-px origin-top bg-foreground/10"
-      />
-
-      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center">
-        {/* Crosshair Icon */}
-        <motion.div {...fade(0)} className="flex items-center justify-center">
-          <svg
-            aria-hidden="true"
-            width="9"
-            height="9"
-            viewBox="0 0 8 8"
-            fill="none"
-            className="text-foreground"
+      <div className="mx-auto w-[var(--container)]">
+        {/* Header Grid Cell Block */}
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
+          <BlurReveal
+            as="div"
+            className="flex flex-col gap-[0.5rem] bg-background p-[clamp(1.25rem,2vw,1.75rem)] lg:order-2"
           >
-            <path fill="currentColor" d="M3.5 0h1v8h-1z" />
-            <path fill="currentColor" d="M8 3.5v1H0v-1z" />
-          </svg>
-        </motion.div>
+            <div className="flex items-center gap-[0.6em] font-mono text-[length:var(--text-label)]">
+              <div aria-hidden className="size-[0.45em] shrink-0 bg-accent" />
+              <p className="uppercase leading-[1.15]">{label}</p>
+            </div>
+            {counter && (
+              <p className="pl-[1.05em] font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">
+                {counter}
+              </p>
+            )}
+            {description && (
+              <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground leading-[1.4]">
+                {description}
+              </p>
+            )}
+          </BlurReveal>
 
-        {counter && (
-          <motion.p
-            {...fade(0.05)}
-            className="mt-[clamp(0.5rem,0.8vw,0.75rem)] text-[length:var(--text-label)] uppercase leading-none text-foreground/40"
-          >
-            {counter}
-          </motion.p>
-        )}
+          <div className="flex items-center justify-center bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-2 lg:order-1">
+            <BlurReveal
+              as="h2"
+              words={`${title} ${subtitle}`}
+              className="text-balance text-center text-[length:min(var(--text-h1),11cqi)] uppercase leading-[var(--heading-leading)] [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
+            />
+          </div>
 
-        {label && (
-          <motion.p
-            {...fade(0.1)}
-            className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-small)] leading-[0.9] text-accent [font-family:var(--font-heading)] uppercase tracking-wider"
-          >
-            {label}
-          </motion.p>
-        )}
+          <div className="relative hidden min-h-[8rem] bg-background lg:order-3 lg:block">
+            <div
+              aria-hidden
+              className="absolute right-0 top-0 flex size-11 items-center justify-center border-b border-l border-line bg-card"
+            >
+              <div className="flex size-4 items-center justify-center rounded-full border border-foreground/50">
+                <div className="size-1.5 rounded-full bg-foreground/60" />
+              </div>
+            </div>
+            <div aria-hidden className="absolute bottom-[0.625rem] left-[0.625rem] size-2.5 border-b border-l border-foreground/40" />
+            <div aria-hidden className="absolute bottom-[0.625rem] right-[0.625rem] size-2.5 border-b border-r border-foreground/40" />
+          </div>
+        </div>
 
-        <motion.h2
-          {...fade(0.15)}
-          className="mt-[clamp(0.875rem,1.1vw,1.25rem)] text-balance text-center bg-[linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_72%,var(--tint-3)),var(--foreground)_70%)] bg-clip-text text-[length:min(var(--text-h2),9vw)] font-light leading-[1] uppercase tracking-[0.05em] text-transparent [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
-        >
-          {title} — {subtitle}
-        </motion.h2>
-
-        {description && (
-          <motion.p
-            {...fade(0.2)}
-            className="mt-[clamp(1rem,1.4vw,1.25rem)] max-w-[24rem] text-balance text-center text-[length:var(--text-small)] leading-[1.4] text-foreground/50"
-          >
-            {description}
-          </motion.p>
-        )}
-
-        {/* Side-by-side Commercial Project Display: Vertical Reel & Feed Post */}
-        <motion.div
-          {...fade(0.25)}
-          className="mt-[clamp(2rem,4vw,3.5rem)] grid w-full max-w-5xl grid-cols-1 items-start gap-[var(--gap)] sm:grid-cols-2"
-        >
+        {/* Side-by-side Commercial Project Grid Cards: Vertical Reel & Feed Post */}
+        <div className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
           {/* Card 1: Vertical Reel */}
-          <div className="kit-card group relative flex flex-col overflow-hidden border border-foreground/15 p-3 sm:p-4 transition-colors duration-300 hover:border-foreground/30">
-            <div className="relative aspect-[9/16] w-full overflow-hidden bg-background">
+          <BlurReveal as="div" delay={0.1} className="relative flex flex-col bg-card p-[clamp(1rem,2vw,1.5rem)]">
+            <div aria-hidden className="absolute left-2.5 top-2.5 size-2.5 border-l border-t border-accent z-10" />
+            <div aria-hidden className="absolute right-2.5 top-2.5 size-2.5 border-r border-t border-accent z-10" />
+            <div aria-hidden className="absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-accent z-10" />
+            <div aria-hidden className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-accent z-10" />
+
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[var(--radius-image)] bg-background">
               <video
                 ref={videoRef}
                 src={reelSrc}
@@ -148,12 +116,12 @@ export default function SocialContentSection({
                 onClick={toggleSound}
                 type="button"
                 aria-label={reelMuted ? "Unmute reel sound" : "Mute reel sound"}
-                className="btn-secondary !min-h-0 !py-1.5 !px-3.5 absolute bottom-3 right-3 z-10 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] shadow-md backdrop-blur-md"
+                className="btn-secondary !min-h-0 !py-1.5 !px-3.5 absolute bottom-3 right-3 z-20 font-mono text-[length:var(--text-small)] uppercase shadow-md backdrop-blur-md"
               >
                 <span className="btn-label flex items-center gap-2">
                   {reelMuted ? (
                     <>
-                      <VolumeX className="size-3.5 text-foreground/60" />
+                      <VolumeX className="size-3.5 text-muted-foreground" />
                       <span>SOUND ON</span>
                     </>
                   ) : (
@@ -165,52 +133,49 @@ export default function SocialContentSection({
                 </span>
               </button>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-foreground/10 pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-[length:var(--text-small)] uppercase">
               <div className="flex items-center gap-2">
                 <Film className="size-4 text-accent" />
-                <span className="text-[length:var(--text-small)] uppercase [font-family:var(--font-heading)] text-foreground/80 tracking-wider">
-                  Vertical Reel
-                </span>
+                <span>Vertical Reel</span>
               </div>
-              <span className="text-[length:var(--text-label)] uppercase text-foreground/40">
-                9:16 Video
-              </span>
+              <span className="text-muted-foreground">9:16 Video</span>
             </div>
-          </div>
+          </BlurReveal>
 
           {/* Card 2: Feed Post */}
-          <div className="kit-card group relative flex flex-col overflow-hidden border border-foreground/15 p-3 sm:p-4 transition-colors duration-300 hover:border-foreground/30">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-background">
+          <BlurReveal as="div" delay={0.2} className="relative flex flex-col bg-card p-[clamp(1rem,2vw,1.5rem)]">
+            <div aria-hidden className="absolute left-2.5 top-2.5 size-2.5 border-l border-t border-accent z-10" />
+            <div aria-hidden className="absolute right-2.5 top-2.5 size-2.5 border-r border-t border-accent z-10" />
+            <div aria-hidden className="absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-accent z-10" />
+            <div aria-hidden className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-accent z-10" />
+
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-image)] bg-background">
               <img
                 src={feedImageSrc}
                 alt={feedImageAlt}
                 className="size-full object-cover object-center"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-foreground/10 pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-[length:var(--text-small)] uppercase">
               <div className="flex items-center gap-2">
                 <Instagram className="size-4 text-accent" />
-                <span className="text-[length:var(--text-small)] uppercase [font-family:var(--font-heading)] text-foreground/80 tracking-wider">
-                  Feed Post
-                </span>
+                <span>Feed Post</span>
               </div>
-              <span className="text-[length:var(--text-label)] uppercase text-foreground/40">
-                4:5 Concept
-              </span>
+              <span className="text-muted-foreground">4:5 Concept</span>
             </div>
-          </div>
-        </motion.div>
+          </BlurReveal>
+        </div>
 
         {/* Action Button linking to existing inquiry form */}
         {ctaText && (
-          <motion.div {...fade(0.3)} className="mt-[clamp(2rem,3.5vw,3rem)] flex justify-center">
-            <a href={ctaHref} className="btn-primary shadow-xl backdrop-blur-md">
+          <div className="mt-[clamp(2rem,3.5vw,3rem)] flex justify-center">
+            <a href={ctaHref} className="btn-primary">
               <span className="btn-label inline-flex items-center gap-2">
                 {ctaText}
                 <ArrowRight className="size-4" />
               </span>
             </a>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

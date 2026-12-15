@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, ArrowRight, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import BlurReveal from "@/components/kit/BlurReveal";
 
 type HeroWordmarkDialProps = {
   title?: string;
+  subtitle?: string;
   videoSrc?: string;
   posterSrc?: string;
   productImageAlt?: string;
@@ -16,10 +18,10 @@ const WORDS = ["WE", "MAKE", "COMMERCIALS", "YOU", "DON’T", "SCROLL", "PAST"];
 
 export default function HeroWordmarkDial({
   title = "DIGIMADE CREATIVE",
-  videoSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227398-ia2veifj.mp4",
+  subtitle = "Citrus Can Commercial Set",
   posterSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp",
-  productImageAlt = "Hypercar front view commercial sequence at twilight",
-  ariaLabel = "DigiMade Creative Hero - Hypercar Commercial",
+  productImageAlt = "Citrus Can on Cobalt Plinth Photographic Commercial Set",
+  ariaLabel = "DigiMade Creative Hero - Citrus Can Commercial Set",
   className,
   loaderComplete = true,
 }: HeroWordmarkDialProps) {
@@ -46,89 +48,127 @@ export default function HeroWordmarkDial({
     if (videoRef.current) {
       videoRef.current.muted = !videoRef.current.muted;
       setSoundEnabled(!videoRef.current.muted);
+    } else {
+      setSoundEnabled(!soundEnabled);
     }
   };
 
   return (
     <section
       aria-label={ariaLabel ?? title}
-      className={`relative min-h-svh w-full overflow-hidden bg-background text-foreground ${className ?? ""}`}
+      className={`relative min-h-svh w-full overflow-hidden bg-background text-foreground pt-[5.5rem] pb-[3rem] ${className ?? ""}`}
     >
-      {/* Background / Centered Hypercar Video container */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-background">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster={posterSrc}
-          src={videoSrc}
-          aria-label={productImageAlt}
-          className="size-full object-cover object-center max-sm:object-contain max-sm:max-h-[85vh] transition-all duration-300"
+      {/* Fallback image when 3D model is not present or failed */}
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-background">
+        <div className="hidden [.model-failed_&]:block absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_40%,#0f388a_0%,#050a14_100%)] opacity-80" />
+        <img
+          src={posterSrc}
+          alt={productImageAlt}
+          className="hidden [.model-failed_&]:block size-full object-cover opacity-60"
         />
-
-        {/* Soft top & bottom gradient overlays for video readability */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background via-background/60 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>
 
-      {/* Top Fixed Sound Control (tagline removed) */}
-      <div className="absolute top-4 right-4 z-30 sm:top-6 sm:right-6">
-        <button
-          onClick={toggleSound}
-          type="button"
-          aria-label={soundEnabled ? "Mute commercial sound" : "Sound On"}
-          className="btn-secondary text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] shadow-md backdrop-blur-md"
-        >
-          <span className="btn-label flex items-center gap-2">
-            {soundEnabled ? (
-              <>
-                <Volume2 className="size-4 text-accent animate-pulse" />
-                <span>MUTE SOUND</span>
-              </>
-            ) : (
-              <>
-                <VolumeX className="size-4 text-foreground/60" />
-                <span>SOUND ON</span>
-              </>
-            )}
-          </span>
-        </button>
-      </div>
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-8.5rem)] w-[var(--container)] flex-col justify-between">
+        {/* Top Header Bar: Corner-ticked status pill and Sound Control */}
+        <div className="flex w-full items-center justify-between gap-4">
+          <div className="relative flex items-center gap-[0.5em] rounded-[var(--radius-card)] border border-line bg-card px-[1rem] py-[0.5rem] font-mono text-[length:var(--text-label)] uppercase">
+            <div aria-hidden className="absolute left-1.5 top-1.5 size-1.5 border-l border-t border-accent" />
+            <div aria-hidden className="absolute right-1.5 top-1.5 size-1.5 border-r border-t border-accent" />
+            <div aria-hidden className="size-[0.45em] shrink-0 bg-accent animate-pulse" />
+            <span className="truncate">
+              {title} — {subtitle}
+            </span>
+          </div>
 
-      {/* Center Fixed Animated Word Headline */}
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4">
-        {!cleared && loaderComplete && wordIndex < WORDS.length && (
-          <motion.h1
-            key={wordIndex}
-            initial={reduce ? false : { opacity: 0, scale: 0.9, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 1.05, y: -12 }}
-            transition={{ duration: 0.2, ease: [0.215, 0.61, 0.355, 1] }}
-            className="pointer-events-auto text-center text-balance bg-[linear-gradient(100deg,var(--foreground),var(--tint-1))] bg-clip-text text-[length:min(var(--text-h1)*1.6,11vw)] [font-family:var(--font-heading)] font-black leading-[0.9] uppercase tracking-[0.04em] text-transparent drop-shadow-2xl max-w-4xl"
+          <button
+            onClick={toggleSound}
+            type="button"
+            aria-label={soundEnabled ? "Mute commercial sound" : "Sound On"}
+            className="btn-secondary font-mono text-[length:var(--text-small)] uppercase shadow-md backdrop-blur-md"
           >
-            {WORDS[wordIndex]}
-          </motion.h1>
-        )}
+            <span className="btn-label flex items-center gap-2">
+              {soundEnabled ? (
+                <>
+                  <Volume2 className="size-4 text-accent animate-pulse" />
+                  <span>MUTE SOUND</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="size-4 text-muted-foreground" />
+                  <span>SOUND ON</span>
+                </>
+              )}
+            </span>
+          </button>
+        </div>
+
+        {/* Center Animated Word Mark / Headline */}
+        <div className="my-auto flex flex-col items-center justify-center py-[2svh] text-center">
+          <BlurReveal as="div" className="flex flex-col items-center justify-center">
+            <p className="font-mono text-[length:var(--text-small)] uppercase tracking-wider text-muted-foreground">
+              Photographic Commercial Set
+            </p>
+            <h1 className="mt-2 max-w-4xl text-balance text-[length:var(--text-display)] uppercase leading-[var(--heading-leading)] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">
+              {title}
+            </h1>
+            <svg aria-hidden="true" viewBox="0 0 800 1" className="my-4 h-auto w-full max-w-xl overflow-visible">
+              <line
+                x1="0"
+                y1="0.5"
+                x2="800"
+                y2="0.5"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="20 5"
+                className="[animation:kit-dash-run_5s_linear_infinite] motion-reduce:[animation:none]"
+              />
+            </svg>
+            <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.1] text-accent">
+              {subtitle}
+            </p>
+          </BlurReveal>
+
+          {/* Sequence Words */}
+          {!cleared && loaderComplete && wordIndex < WORDS.length && (
+            <div className="mt-6 flex justify-center">
+              <motion.span
+                key={wordIndex}
+                initial={reduce ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-[var(--radius-card)] border border-accent/40 bg-accent/10 px-4 py-1.5 font-mono text-[length:var(--text-h3)] uppercase tracking-widest text-accent"
+              >
+                {WORDS[wordIndex]}
+              </motion.span>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Actions Bar */}
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
+          <div className="flex items-center justify-center bg-card p-[0.75rem]">
+            <a href="#contact" className="btn-primary w-full justify-center">
+              <span className="btn-label inline-flex items-center gap-2">
+                Get My Commercial Ideas
+                <ArrowRight className="size-4" />
+              </span>
+            </a>
+          </div>
+          <div className="flex items-center justify-center bg-card p-[0.75rem]">
+            <a href="#social" className="btn-secondary w-full justify-center">
+              <span className="btn-label inline-flex items-center gap-2">
+                <Play className="size-3.5 fill-current text-foreground" />
+                Watch Concept Film
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Fixed Action Buttons (Get My Commercial Ideas + Watch Concept Film below it) */}
-      <div className="absolute bottom-6 inset-x-0 z-30 flex flex-col items-center justify-center gap-3 px-4 sm:bottom-8">
-        <a href="#contact" className="btn-primary shadow-xl backdrop-blur-md">
-          <span className="btn-label inline-flex items-center gap-2">
-            Get My Commercial Ideas
-            <ArrowRight className="size-4" />
-          </span>
-        </a>
-
-        <a href="#social" className="btn-secondary backdrop-blur-md">
-          <span className="btn-label inline-flex items-center gap-2">
-            <Play className="size-3.5 fill-current text-foreground" />
-            Watch Concept Film
-          </span>
-        </a>
-      </div>
+      <style>{"@keyframes kit-dash-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}"}</style>
     </section>
   );
 }
