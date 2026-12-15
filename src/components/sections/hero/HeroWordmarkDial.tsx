@@ -165,7 +165,7 @@ const HeroWordmarkDial = ({
             loop
             playsInline
             controls
-            src="video://95 auto club sports car commercial cinematic concept reel"
+            src="https://videos.pexels.com/video-files/8089523/8089523-sd_960_506_25fps.mp4"
             className="hidden size-full object-cover [.model-failed_&]:block pointer-events-auto"
           />
         </div>
