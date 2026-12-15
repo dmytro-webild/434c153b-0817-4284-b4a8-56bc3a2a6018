@@ -5,7 +5,6 @@ import ProcessExplodedParts from "@/components/sections/features/ProcessExploded
 import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import ModelStage from "@/components/kit/ModelStage";
 import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
 
 export default function HomePage() {
@@ -13,17 +12,12 @@ export default function HomePage() {
     <>
       <ScrollToneBackdrop />
 
-      <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
-        scale={1.9}
-      />
-
       <LoaderRingProgress />
 
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
           title="DIGIMADE CREATIVE"
-          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063289-vf67gyft.mp4"
+          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797306751968-evw3kcyn.mp4"
           posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
           productImageAlt="Hypercar front view commercial sequence at twilight"
         />
@@ -210,21 +204,8 @@ export default function HomePage() {
           script="Concept Film"
           description="Playable automotive concept film showcasing luxury commercial production and high-end cinematic visual storytelling."
           approved={true}
-          model={{
-            ry: 360,
-            rz: -90,
-            rx: -108,
-            radius: 4,
-            scale: 2.1,
-            y: -0.45,
-            sm: {
-              radius: 6,
-              scale: 1.3,
-              y: -0.3
-            }
-          }}
-          media="model"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-jwfz5sao.mp4"
+          media="image"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
           productImageAlt="Playable automotive commercial concept film"
         />
       </div>
