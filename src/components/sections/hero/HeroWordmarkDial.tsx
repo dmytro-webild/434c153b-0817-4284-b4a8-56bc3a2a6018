@@ -133,7 +133,7 @@ export default function HeroWordmarkDial({
               <path fill="currentColor" d="M3.5 0h1v8h-1z" />
               <path fill="currentColor" d="M8 3.5v1H0v-1z" />
             </svg>
-            <span>HYPERCAR REEL</span>
+            <span>CONCEPT FILM</span>
           </div>
           <p className="text-[length:var(--text-small)] [font-family:var(--font-body)] font-medium text-foreground/80">
             Cinematic Hypercar Commercial Production
