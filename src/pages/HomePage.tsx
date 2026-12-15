@@ -1,4 +1,6 @@
 import { useState } from "react";
+import ModelStage from "@/components/kit/ModelStage";
+import CitrusCanSet from "@/components/models/CitrusCanSet";
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
@@ -15,196 +17,224 @@ export default function HomePage() {
     <>
       <ScrollToneBackdrop />
 
-      <LoaderRingProgress onComplete={() => setLoaderComplete(true)} />
+      <ModelStage model={<CitrusCanSet />} />
 
-      <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
+      <LoaderRingProgress exitAt={0} onComplete={() => setLoaderComplete(true)} />
+
+      {/* Shot 1: Wide shot of full photographic set */}
+      <div
+        id="hero"
+        data-webild-section="HeroWordmarkDial"
+        data-webild-section-id="HeroWordmarkDial-1"
+        data-section="hero"
+        data-model='[{"x":0,"y":-0.08,"z":0,"rx":8,"ry":-15,"radius":4.5,"scale":1,"opacity":1}]'
+      >
         <HeroWordmarkDial
           title="DIGIMADE CREATIVE"
-          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227398-ia2veifj.mp4"
+          subtitle="Citrus Can Commercial Set"
           posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
-          productImageAlt="Hypercar front view commercial sequence at twilight"
+          productImageAlt="Citrus Can on Cobalt Plinth Photographic Commercial Set"
           loaderComplete={loaderComplete}
         />
       </div>
 
-      <div id="parts" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="parts">
+      {/* Shot 2: Push in to macro condensation detail */}
+      <div
+        id="parts"
+        data-webild-section="ProductPartsLedger"
+        data-webild-section-id="ProductPartsLedger-1"
+        data-section="parts"
+      >
         <ProductPartsLedger
-          label="WORLDS"
-          title="CREATE"
+          label="MACRO"
+          title="CONDENSATION"
           items={[
             {
-              title: "Luxury Vehicles",
-              type: "Environment",
-              value: "Ultra 4K"
+              title: "Sub-millimeter Water Drops",
+              type: "Surface Detail",
+              value: "Ultra 8K",
             },
             {
-              title: "Private Jets",
-              type: "Environment",
-              value: "Altitude"
+              title: "Cobalt Plinth Reflection",
+              type: "Set Environment",
+              value: "Photoreal",
             },
             {
-              title: "Fashion Styling",
-              type: "Style World",
-              value: "Pure Style"
+              title: "Warm Background Beam",
+              type: "Studio Lighting",
+              value: "Golden Ray",
             },
             {
-              title: "Gourmet Dining",
-              type: "Culinary",
-              value: "Cinematic"
+              title: "Foreground Lemon Wedge",
+              type: "Depth Layer",
+              value: "Translucent",
             },
             {
-              title: "Future Tech",
-              type: "3D Aesthetic",
-              value: "8K Render"
+              title: "Aluminum Body Clearcoat",
+              type: "Material Finish",
+              value: "High Specular",
             },
-            {
-              title: "Human Stories",
-              type: "Narrative",
-              value: "Authentic"
-            },
-            {
-              title: "Action Motion",
-              type: "Commercial",
-              value: "Dynamic"
-            }
           ]}
           model={{
-            rx: -15,
-            ry: 380,
-            scale: 0.75
+            x: -0.1,
+            y: 0.35,
+            z: 0,
+            rx: 4,
+            ry: 25,
+            radius: 2.1,
+            scale: 1.4,
+            opacity: 1,
           }}
-          media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/man-with-tablet-looking-away_23-2147689357.jpg"
-          productImageAlt="Man with tablet looking away"
+          media="model"
         />
       </div>
 
-      <div id="pricing" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="pricing">
+      {/* Shot 3: Circle stationary can (360° orbit) - keep copy off product during orbit */}
+      <div
+        id="process"
+        data-webild-section="ProcessExplodedParts"
+        data-webild-section-id="ProcessExplodedParts-1"
+        data-section="process"
+        data-scene
+      >
+        <ProcessExplodedParts
+          items={[
+            {
+              name: "01 / Wide Set Opening",
+              part: "wide",
+            },
+            {
+              name: "02 / Push to Condensation",
+              part: "macro",
+            },
+            {
+              name: "03 / 360° Stationary Orbit",
+              part: "orbit",
+            },
+            {
+              name: "04 / Full Set Pull Back",
+              part: "reveal",
+            },
+            {
+              name: "05 / Commercial Campaign",
+              part: "campaign",
+            },
+          ]}
+          model={[
+            {
+              at: 0.0,
+              x: 0,
+              y: 0.1,
+              z: 0,
+              rx: 12,
+              ry: 45,
+              radius: 3.2,
+              scale: 1.15,
+            },
+            {
+              at: 0.5,
+              x: 0,
+              y: 0.1,
+              z: 0,
+              rx: 12,
+              ry: 225,
+              radius: 3.2,
+              scale: 1.15,
+            },
+            {
+              at: 1.0,
+              x: 0,
+              y: 0.1,
+              z: 0,
+              rx: 12,
+              ry: 405,
+              radius: 3.2,
+              scale: 1.15,
+            },
+          ]}
+          media="model"
+        />
+      </div>
+
+      {/* Shot 4: Pull back to reveal the full photographic set */}
+      <div
+        id="pricing"
+        data-webild-section="PricingAxisColumns"
+        data-webild-section-id="PricingAxisColumns-1"
+        data-section="pricing"
+      >
         <PricingAxisColumns
           counter="03 options"
-          title="Studio Tiers"
-          description="Select a tailored commercial production package to elevate your brand with cinematic visual storytelling."
+          title="Production Tiers"
+          description="Select a tailored commercial production package to elevate your product with original scroll-directed 3D sets."
           items={[
             {
               name: "Essential",
               price: "Custom",
               features: [
-                "15s & 30s Commercials",
-                "AI Storyboard Drafts",
-                "4K Master Renders"
+                "15s & 30s Product Spot",
+                "3D Set & Lighting Design",
+                "4K Master Renders",
               ],
               button: {
                 text: "Get Started",
-                href: "#contact"
-              }
+                href: "#contact",
+              },
             },
             {
               name: "Cinematic",
               price: "Custom",
               features: [
-                "60s Hero Commercial",
-                "Multi-World Scenes",
-                "Cinematic Audio Mix",
-                "24h Delivery Option"
+                "60s Continuous Orbit Spot",
+                "Macro Condensation Pass",
+                "Bespoke Sound Mix",
+                "24h Concept Delivery",
               ],
               button: {
                 text: "Select Tier",
-                href: "#contact"
-              }
+                href: "#contact",
+              },
             },
             {
               name: "Director",
               price: "Custom",
               features: [
-                "Complete Ad Suite",
-                "16:9 And 9:16 Cuts",
-                "Bespoke 3D Assets"
+                "Full Commercial Campaign",
+                "16:9 & 9:16 Social Cuts",
+                "Original 3D Set Assets",
               ],
               button: {
                 text: "Contact Studio",
-                href: "#contact"
-              }
-            }
+                href: "#contact",
+              },
+            },
           ]}
           model={{
-            rx: -27,
+            x: 0,
+            y: -0.1,
+            z: 0,
+            rx: 14,
             ry: 360,
-            radius: 7,
-            scale: 0.85,
-            sm: {
-              radius: 9
-            }
+            radius: 5.2,
+            scale: 0.95,
+            opacity: 1,
           }}
-          media="image"
+          media="model"
         />
       </div>
 
-      <div id="process" data-webild-section="ProcessExplodedParts" data-webild-section-id="ProcessExplodedParts-1" data-section="process" data-scene>
-        <ProcessExplodedParts
-          items={[
-            {
-              name: "Input URL",
-              part: "input"
-            },
-            {
-              name: "AI Scripting",
-              part: "script"
-            },
-            {
-              name: "Visual Style",
-              part: "style"
-            },
-            {
-              name: "Color Grade",
-              part: "color"
-            },
-            {
-              name: "Sound Design",
-              part: "sound"
-            },
-            {
-              name: "Final Render",
-              part: "render"
-            }
-          ]}
-          model={[
-            {
-              at: 0.1,
-              ry: 279,
-              radius: 9
-            },
-            {
-              ry: 279,
-              radius: 6,
-              explode: 1,
-              sm: {
-                radius: 10,
-                spread: 0.6
-              },
-              at: 0.45
-            },
-            {
-              ry: 285,
-              radius: 6,
-              explode: 1,
-              sm: {
-                radius: 10,
-                spread: 0.6
-              },
-              at: 0.6
-            }
-          ]}
-          media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/portrait-female-movie-producer_23-2148915843.jpg"
-          productImageAlt="Portrait female movie producer"
-        />
-      </div>
-
-      <div id="social" data-webild-section="SocialContentSection" data-webild-section-id="SocialContentSection-1" data-section="social">
+      {/* Final reveal leads into campaign Reel and feed post */}
+      <div
+        id="social"
+        data-webild-section="SocialContentSection"
+        data-webild-section-id="SocialContentSection-1"
+        data-section="social"
+        data-model='[{"opacity":0}]'
+      >
         <div id="profile">
           <SocialContentSection
             counter="01 / 01"
-            label="SOCIAL CONTENT"
+            label="CAMPAIGN REEL & FEED POST"
             title="Midnight Ignition"
             subtitle="Concept Campaign"
             description="Full social media commercial asset package, combining a high-impact vertical Reel with a refined feed post concept."
@@ -217,26 +247,27 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
+      {/* Leads into Get My Commercial Ideas inquiry form */}
+      <div
+        id="contact"
+        data-webild-section="ContactAnchorDetails"
+        data-webild-section-id="ContactAnchorDetails-1"
+        data-section="contact"
+        data-model='[{"opacity":0}]'
+      >
         <ContactAnchorDetails
-          title="Start Production"
-          model={{
-            ry: 380,
-            rx: -15,
-            radius: 6,
-            scale: 0.77
-          }}
+          title="Get My Commercial Ideas"
           media="image"
           details={[
             {
               label: "Inquiry Inbox",
               value: "hello@creative.digimade.tech",
-              href: "mailto:hello@creative.digimade.tech"
+              href: "mailto:hello@creative.digimade.tech",
             },
             {
               label: "Turnaround",
-              value: "24h cinematic concept delivery"
-            }
+              value: "24h cinematic concept delivery",
+            },
           ]}
           nameLabel="Your Name"
           emailLabel="Business Email"
