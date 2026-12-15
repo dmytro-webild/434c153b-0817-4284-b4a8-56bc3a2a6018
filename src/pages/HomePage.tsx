@@ -75,7 +75,7 @@ export default function HomePage() {
             ry: 380,
             scale: 0.75
           }}
-          media="model"
+          media="image"
           productImageSrc="https://img.b2bpic.net/free-photo/man-with-tablet-looking-away_23-2147689357.jpg"
           productImageAlt="Man with tablet looking away"
         />
@@ -138,7 +138,7 @@ export default function HomePage() {
               radius: 9
             }
           }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -206,9 +206,10 @@ export default function HomePage() {
       <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
         <GallerySinglePart
           counter="01 / 01"
-          title="AUTOMOTIVE CONCEPT"
+          title="CONCEPT FILM"
           script="Concept Film"
           description="Playable automotive concept film showcasing luxury commercial production and high-end cinematic visual storytelling."
+          approved={true}
           model={{
             ry: 360,
             rz: -90,
@@ -222,7 +223,7 @@ export default function HomePage() {
               y: -0.3
             }
           }}
-          media="image"
+          media="model"
           productImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-jwfz5sao.mp4"
           productImageAlt="Playable automotive commercial concept film"
         />

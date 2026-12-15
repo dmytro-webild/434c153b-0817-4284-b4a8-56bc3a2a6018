@@ -14,6 +14,8 @@ type GallerySinglePartProps = {
   script?: string;
   ghost?: string;
   description?: string;
+  approved?: boolean;
+  isApproved?: boolean;
   model?: ModelChapter;
   media?: "model" | "image";
   productImageSrc?: string;
@@ -60,19 +62,24 @@ function LetterTitle({ title }: { title: string }) {
 }
 
 export default function GallerySinglePart({
-  counter = "34 / 62",
-  title = "Elegant Contours",
-  script,
+  counter = "01 / 01",
+  title = "CONCEPT FILM",
+  script = "Concept Film",
   ghost,
-  description = "Subtle curves and beveled edges highlight the craftsmanship and create a refined visual depth",
+  description = "Playable automotive concept film showcasing luxury commercial production and high-end cinematic visual storytelling.",
+  approved = true,
+  isApproved = true,
   model,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/5895627/pexels-photo-5895627.jpeg?auto=compress&w=1200",
-  productImageAlt = "Black dial watch beside watchmaker's tools",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-jwfz5sao.mp4",
+  productImageAlt = "Playable automotive commercial concept film",
   className,
 }: GallerySinglePartProps) {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+  if (approved === false || isApproved === false) {
+    return null;
+  }
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0 },
     whileInView: { opacity: 1 },
@@ -119,7 +126,7 @@ export default function GallerySinglePart({
         )}
       </div>
 
-      <div aria-hidden="true" className={cn("relative mx-auto mt-[clamp(1.5rem,3vw,3rem)] min-h-0 w-[var(--container)] flex-1", media === "image" && "h-[clamp(24rem,110vw,30rem)] flex-none lg:h-[min(76svh,44rem)]")}>
+      <div className={cn("relative mx-auto mt-[clamp(1.5rem,3vw,3rem)] min-h-0 w-[var(--container)] flex-1", media === "image" && "h-[clamp(24rem,110vw,30rem)] flex-none lg:h-[min(76svh,44rem)]")}>
         <motion.div {...draw("x", 0.2)} className="pointer-events-none absolute left-1/2 top-1/2 h-px w-screen -translate-x-1/2 bg-foreground/10" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-px w-[150vmax] -translate-x-1/2 rotate-[38deg] bg-foreground/[0.07]" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-px w-[150vmax] -translate-x-1/2 -rotate-[38deg] bg-foreground/[0.07]" />

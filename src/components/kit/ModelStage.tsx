@@ -372,7 +372,15 @@ const scan = (store: Store) => {
       keys.push({ s, pose, ax, ay, fit, chapter, free });
     });
     const mine = keys.slice(own).sort((p, q) => p.s - q.s);
-    if (prev && mine.length && top - before > vh * 0.25) {
+    if (!prev && mine.length) {
+      const enter = Math.max(0, mine[0].s - vh * 0.4);
+      if (mine[0].s > 0) {
+        keys.push(ride(mine[0], 0, true));
+        if (enter > 1) {
+          keys.push(ride(mine[0], enter, true));
+        }
+      }
+    } else if (prev && mine.length && top - before > vh * 0.25) {
       const exit = prev.s + vh;
       const enter = mine[0].s - vh;
       if (exit + 2 < enter) keys.push(ride(prev, exit), ride(prev, exit + 1, true), ride(mine[0], enter - 1, true), ride(mine[0], enter));

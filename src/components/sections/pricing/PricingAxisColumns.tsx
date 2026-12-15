@@ -47,7 +47,7 @@ const PricingAxisColumns = ({
     { name: "Atelier", price: "€4,800", features: ["Custom materials", "Lifetime care", "Studio visit"], button: { text: "Book a visit", href: "#contact" } },
   ],
   model,
-  media = "model",
+  media = "image",
   ariaLabel,
   className,
 }: PricingAxisColumnsProps) => {
