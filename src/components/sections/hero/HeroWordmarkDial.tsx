@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { Volume2, VolumeX, ArrowRight, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 
 type HeroWordmarkDialProps = {
   title?: string;
@@ -10,7 +9,6 @@ type HeroWordmarkDialProps = {
   productImageAlt?: string;
   ariaLabel?: string;
   className?: string;
-  modelPose?: ModelChapter;
 };
 
 export default function HeroWordmarkDial({
@@ -20,10 +18,6 @@ export default function HeroWordmarkDial({
   productImageAlt = "Hypercar front view commercial sequence at twilight",
   ariaLabel = "DigiMade Creative Hero - Hypercar Commercial",
   className,
-  modelPose = [
-    { opacity: 1, y: 0, at: 0 },
-    { opacity: 1, y: -1.5, at: 1 },
-  ],
 }: HeroWordmarkDialProps) {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -39,7 +33,6 @@ export default function HeroWordmarkDial({
   return (
     <section
       aria-label={ariaLabel ?? title}
-      {...modelChapter(modelPose)}
       className={`relative min-h-svh w-full flex flex-col justify-between overflow-hidden bg-background text-foreground pt-[5rem] pb-[2rem] px-[var(--gutter)] ${className ?? ""}`}
     >
       {/* Background / Centered Hypercar Video container */}
