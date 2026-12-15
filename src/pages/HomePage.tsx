@@ -3,7 +3,7 @@ import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
 import ProcessExplodedParts from "@/components/sections/features/ProcessExplodedParts";
-import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
+import SocialContentSection from "@/components/sections/social/SocialContentSection";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
@@ -20,7 +20,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
           title="DIGIMADE CREATIVE"
-          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797306751968-evw3kcyn.mp4"
+          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227398-ia2veifj.mp4"
           posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
           productImageAlt="Hypercar front view commercial sequence at twilight"
           loaderComplete={loaderComplete}
@@ -200,17 +200,21 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
-        <GallerySinglePart
-          counter="01 / 01"
-          title="CONCEPT FILM"
-          script="Concept Film"
-          description="Playable automotive concept film showcasing luxury commercial production and high-end cinematic visual storytelling."
-          approved={true}
-          media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
-          productImageAlt="Playable automotive commercial concept film"
-        />
+      <div id="social" data-webild-section="SocialContentSection" data-webild-section-id="SocialContentSection-1" data-section="social">
+        <div id="profile">
+          <SocialContentSection
+            counter="01 / 01"
+            label="SOCIAL CONTENT"
+            title="Midnight Ignition"
+            subtitle="Concept Campaign"
+            description="Full social media commercial asset package, combining a high-impact vertical Reel with a refined feed post concept."
+            reelSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227399-52h8g656.mp4"
+            feedImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227396-7qocpexu.jpg"
+            feedImageAlt="Midnight Ignition - Concept Campaign Feed Post showing Bugatti hypercar with Make An Entrance headline"
+            ctaText="Make this for my brand"
+            ctaHref="#contact"
+          />
+        </div>
       </div>
 
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
