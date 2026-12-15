@@ -71,7 +71,7 @@ export default function GallerySinglePart({
   isApproved = true,
   model,
   media = "model",
-  productImageSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-jwfz5sao.mp4",
+  productImageSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp",
   productImageAlt = "Playable automotive commercial concept film",
   className,
 }: GallerySinglePartProps) {
