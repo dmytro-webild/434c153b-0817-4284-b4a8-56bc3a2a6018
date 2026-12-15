@@ -48,10 +48,6 @@ export default function Layout() {
                   href: "#pricing"
                 },
                 {
-                  text: "Client Testimonials",
-                  href: "#testimonials"
-                },
-                {
                   text: "Submit Inquiry",
                   href: "#contact"
                 }
