@@ -16,7 +16,7 @@ const WORDS = ["WE", "MAKE", "COMMERCIALS", "YOU", "DON’T", "SCROLL", "PAST"];
 
 export default function HeroWordmarkDial({
   title = "DIGIMADE CREATIVE",
-  videoSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797306751968-evw3kcyn.mp4",
+  videoSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797308227398-ia2veifj.mp4",
   posterSrc = "https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp",
   productImageAlt = "Hypercar front view commercial sequence at twilight",
   ariaLabel = "DigiMade Creative Hero - Hypercar Commercial",
@@ -122,7 +122,7 @@ export default function HeroWordmarkDial({
           </span>
         </a>
 
-        <a href="#profile" className="btn-secondary backdrop-blur-md">
+        <a href="#social" className="btn-secondary backdrop-blur-md">
           <span className="btn-label inline-flex items-center gap-2">
             <Play className="size-3.5 fill-current text-foreground" />
             Watch Concept Film
