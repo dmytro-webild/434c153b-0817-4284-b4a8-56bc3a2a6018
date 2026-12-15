@@ -26,10 +26,6 @@ export default function HomePage() {
           videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063289-vf67gyft.mp4"
           posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
           productImageAlt="Hypercar front view commercial sequence at twilight"
-          modelPose={[
-            { opacity: 1, y: 0, at: 0 },
-            { opacity: 1, y: -1.5, at: 1 }
-          ]}
         />
       </div>
 
