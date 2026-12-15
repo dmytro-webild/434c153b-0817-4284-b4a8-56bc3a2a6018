@@ -232,7 +232,7 @@ export default function HomePage() {
             }
           }}
           media="image"
-          productImageSrc="video://95 auto club sports car commercial cinematic concept reel"
+          productImageSrc="https://videos.pexels.com/video-files/8089523/8089523-sd_960_506_25fps.mp4"
           productImageAlt="Playable 95 Auto Club sports car commercial concept reel"
         />
       </div>
