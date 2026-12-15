@@ -23,18 +23,9 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
           title="DIGIMADE CREATIVE"
-          modelPose={{}}
-          colorLabel="Agency Preset"
-          items={[
-            {
-              name: "Cinematic 8K Gold"
-            }
-          ]}
-          modelLabel="Camera System"
-          model="8K-RAW"
-          introDelay={2.6}
-          media="model"
-          productImageAlt="Professional cinematic camera lens illuminated in dark production studio stage"
+          videoSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063289-vf67gyft.mp4"
+          posterSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-r2h4jshw.webp"
+          productImageAlt="Hypercar front view commercial sequence at twilight"
         />
       </div>
 
@@ -215,9 +206,9 @@ export default function HomePage() {
       <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
         <GallerySinglePart
           counter="01 / 01"
-          title="95 AUTO CLUB"
-          script="Concept Reel"
-          description="Playable 95 Auto Club concept reel showcasing luxury automotive commercial production and high-end cinematic visual storytelling."
+          title="AUTOMOTIVE CONCEPT"
+          script="Concept Film"
+          description="Playable automotive concept film showcasing luxury commercial production and high-end cinematic visual storytelling."
           model={{
             ry: 360,
             rz: -90,
@@ -232,8 +223,8 @@ export default function HomePage() {
             }
           }}
           media="image"
-          productImageSrc="https://videos.pexels.com/video-files/8089523/8089523-sd_960_506_25fps.mp4"
-          productImageAlt="Playable 95 Auto Club sports car commercial concept reel"
+          productImageSrc="https://storage.googleapis.com/webild/users/user_3N1Z5N1rbH71PlI8fFvzA8ZRHAT/uploaded-1797304063291-jwfz5sao.mp4"
+          productImageAlt="Playable automotive commercial concept film"
         />
       </div>
 
