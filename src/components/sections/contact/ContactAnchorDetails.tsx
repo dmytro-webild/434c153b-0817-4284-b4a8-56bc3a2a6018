@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import BlurReveal from "@/components/kit/BlurReveal";
-import { useSiteForm } from "@/components/kit/submitForm";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
+import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -27,172 +27,119 @@ type ContactAnchorDetailsProps = {
   className?: string;
 };
 
-const defaultDetails: Detail[] = [
-  { label: "Inquiry Inbox", value: "hello@creative.digimade.tech", href: "mailto:hello@creative.digimade.tech" },
-  { label: "Turnaround", value: "24h cinematic concept delivery" },
-];
+const EASE = [0.19, 1, 0.22, 1] as const;
 
-export default function ContactAnchorDetails({
-  title = "Get My Commercial Ideas",
+const ContactAnchorDetails = ({
+  title = "Get in Touch",
   script,
-  details = defaultDetails,
-  nameLabel = "Your Name",
-  emailLabel = "Business Email",
-  messageLabel = "Project Vision & Details",
-  submitText = "Inquire Now",
-  successText = "Thank you. Our creative team will review your request within 24 hours.",
-  sendingText = "Preparing brief...",
-  errorText = "Submission failed. Please try again.",
+  details = [
+    { label: "Address", value: "12 Rue de la Paix, 75002 Paris" },
+    { label: "Email", value: "hello@studio.com", href: "mailto:hello@studio.com" },
+    { label: "Phone", value: "+33 1 23 45 67 89", href: "tel:+33123456789" },
+    { label: "Hours", value: "Mon to Sat, 10:00 to 19:00" },
+  ],
+  nameLabel = "Name",
+  emailLabel = "Email",
+  messageLabel = "Message",
+  submitText = "Send message",
+  successText = "Thank you. We will reply within one working day.",
+  sendingText = "Sending...",
+  errorText = "Not sent, please try again",
   onSubmit,
   model,
-  media = "image",
+  media = "model",
   ariaLabel,
   className,
-}: ContactAnchorDetailsProps) {
-  const form = useSiteForm((fields) =>
-    onSubmit?.({
-      name: fields.name ?? "",
-      email: fields.email ?? "",
-      message: fields.message ?? "",
-    })
-  );
+}: ContactAnchorDetailsProps) => {
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const form = useSiteForm((fields) => onSubmit?.({ name: fields.name ?? "", email: fields.email ?? "", message: fields.message ?? "" }));
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 12 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px -10% 0px" },
+    transition: { duration: kit.slow, ease: EASE, delay },
+  });
+
+  const field = "w-full border-0 border-b border-foreground/20 bg-transparent py-2 text-[length:var(--text-small)] leading-[1.4] text-foreground outline-none transition-colors duration-300 placeholder:text-foreground/30 focus:border-foreground";
 
   return (
-    <section
-      aria-label={ariaLabel ?? title}
-      {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="mx-auto w-[var(--container)]">
-        {/* Header Grid Block */}
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
-          <div className="flex items-center justify-center bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-3">
-            <BlurReveal
-              as="h2"
-              words={title}
-              className="text-balance text-center text-[length:min(var(--text-h1),11cqi)] uppercase leading-[var(--heading-leading)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-            />
-          </div>
-          <div className="relative hidden min-h-[8rem] bg-background lg:block">
-            <div
-              aria-hidden
-              className="absolute right-0 top-0 flex size-11 items-center justify-center border-b border-l border-line bg-card"
-            >
-              <div className="flex size-4 items-center justify-center rounded-full border border-foreground/50">
-                <div className="size-1.5 rounded-full bg-foreground/60" />
-              </div>
+    <section aria-label={ariaLabel ?? title} {...modelChapter(media === "model" ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className={cn("mx-auto grid w-[var(--container)]", media === "model" && "gap-[clamp(2.5rem,6vw,4rem)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(3rem,6vw,6rem)]")}>
+        <div className={cn("flex flex-col", media !== "model" && "lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:items-start lg:gap-x-[clamp(3rem,6vw,6rem)]")}>
+          <motion.div {...fade(0)}>
+            <svg aria-hidden="true" width="9" height="9" viewBox="0 0 8 8" fill="none" className="text-foreground">
+              <path fill="currentColor" d="M3.5 0h1v8h-1z" />
+              <path fill="currentColor" d="M8 3.5v1H0v-1z" />
+            </svg>
+          </motion.div>
+          {script && (
+            <motion.p {...fade(0.05)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]">
+              {script}
+            </motion.p>
+          )}
+          <motion.h2
+            {...fade(0.05)}
+            className="mt-[clamp(0.875rem,1.1vw,1.25rem)] text-balance bg-[linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_72%,var(--tint-3)),var(--foreground)_70%)] bg-clip-text text-[length:min(var(--text-h2),9vw)] uppercase leading-[1] tracking-[0.05em] text-transparent [overflow-wrap:anywhere]"
+          >
+            {title}
+          </motion.h2>
+
+          <dl className={cn("mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-y-[clamp(1rem,1.4vw,1.25rem)] sm:grid-cols-2 sm:gap-x-[var(--gap)]", media === "model" ? "lg:grid-cols-1" : "lg:col-start-1")}>
+            {details.map((item, index) => (
+              <motion.div key={index} {...fade(0.1 + index * 0.06)} className="min-w-0">
+                <dt className="mb-[0.375rem] text-[length:var(--text-small)] leading-none text-foreground/40">{item.label}</dt>
+                <dd className="text-[length:var(--text-small)] leading-[1.35] [overflow-wrap:anywhere]">
+                  {item.href ? (
+                    <a href={item.href} className="underline decoration-foreground/20 underline-offset-4 transition-colors duration-300 hover:decoration-foreground">
+                      {item.value}
+                    </a>
+                  ) : (
+                    item.value
+                  )}
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
+
+          <motion.form {...fade(0.3)} onSubmit={form.onSubmit} className={cn("mt-[clamp(2rem,3.5vw,3rem)] flex flex-col gap-[clamp(1rem,1.4vw,1.25rem)] border-t border-foreground/15 pt-[clamp(1.5rem,2.4vw,2rem)]", media !== "model" && "lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0")}>
+            {form.honeypot}
+            <label className="flex flex-col">
+              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{nameLabel}</p>
+              <input name="name" type="text" required autoComplete="name" className={field} />
+            </label>
+            <label className="flex flex-col">
+              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{emailLabel}</p>
+              <input name="email" type="email" required autoComplete="email" className={field} />
+            </label>
+            <label className="flex flex-col">
+              <p className="text-[length:var(--text-small)] leading-none text-foreground/40">{messageLabel}</p>
+              <textarea name="message" rows={3} required className={cn(field, "resize-none")} />
+            </label>
+            <div className="mt-[0.5rem] min-h-[1.75rem]">
+              {form.sent ? (
+                <p role="status" className="text-[length:var(--text-small)] leading-[1.4] text-foreground/70">
+                  {successText}
+                </p>
+              ) : (
+                <button type="submit" disabled={form.sending} aria-live="polite" className="btn-link">
+                  <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+                </button>
+              )}
             </div>
-            <div aria-hidden className="absolute bottom-[0.625rem] left-[0.625rem] size-2.5 border-b border-l border-foreground/40" />
-            <div aria-hidden className="absolute bottom-[0.625rem] right-[0.625rem] size-2.5 border-b border-r border-foreground/40" />
-          </div>
+          </motion.form>
         </div>
 
-        {/* Outline Form Grid */}
-        <BlurReveal
-          as="form"
-          onSubmit={form.onSubmit}
-          className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4"
-        >
-          {form.honeypot}
-
-          {/* Name Field */}
-          <label className="flex flex-col gap-[0.75rem] bg-card p-[clamp(1.25rem,2vw,1.75rem)] lg:col-start-1 lg:row-start-1">
-            <div className="font-mono text-[length:var(--text-small)] uppercase leading-none text-muted-foreground">
-              <span aria-hidden="true" className="inline">01 /</span>{" "}
-              <span className="inline">{nameLabel}</span>
-            </div>
-            <input
-              type="text"
-              name="name"
-              autoComplete="name"
-              required
-              className="h-11 w-full border-b border-line bg-transparent text-[length:var(--text-body)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-accent"
-            />
-          </label>
-
-          {/* Email Field */}
-          <label className="flex flex-col gap-[0.75rem] bg-card p-[clamp(1.25rem,2vw,1.75rem)] lg:col-start-2 lg:row-start-1">
-            <div className="font-mono text-[length:var(--text-small)] uppercase leading-none text-muted-foreground">
-              <span aria-hidden="true" className="inline">02 /</span>{" "}
-              <span className="inline">{emailLabel}</span>
-            </div>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              required
-              className="h-11 w-full border-b border-line bg-transparent text-[length:var(--text-body)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-accent"
-            />
-          </label>
-
-          {/* Message Field */}
-          <label className="flex flex-col gap-[0.75rem] bg-card p-[clamp(1.25rem,2vw,1.75rem)] lg:col-span-2 lg:col-start-1 lg:row-start-2">
-            <div className="font-mono text-[length:var(--text-small)] uppercase leading-none text-muted-foreground">
-              <span aria-hidden="true" className="inline">03 /</span>{" "}
-              <span className="inline">{messageLabel}</span>
-            </div>
-            <textarea
-              name="message"
-              rows={4}
-              required
-              className="min-h-[8rem] w-full flex-1 resize-none border-b border-line bg-transparent py-[0.5rem] text-[length:var(--text-body)] leading-[1.5] outline-none transition-colors duration-[var(--dur-fast)] focus:border-accent"
-            />
-          </label>
-
-          {/* Details Column */}
-          <div className="relative flex flex-col justify-between bg-card p-[clamp(1.5rem,2.5vw,2.25rem)] lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-            <div aria-hidden className="absolute left-[0.625rem] top-[0.625rem] size-2.5 border-l border-t border-accent" />
-            <div aria-hidden className="absolute bottom-[0.625rem] left-[0.625rem] size-2.5 border-b border-l border-accent" />
-            <div aria-hidden className="absolute bottom-[0.625rem] right-[0.625rem] size-2.5 border-b border-r border-accent" />
-
-            <div className="flex flex-col gap-6">
-              <p className="font-mono text-[length:var(--text-label)] uppercase text-accent">Studio Contact & Turnaround</p>
-              <dl className="flex flex-col gap-4">
-                {details.map((item, index) => (
-                  <div key={index} className="flex flex-col gap-1 border-b border-line pb-3">
-                    <dt className="font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">{item.label}</dt>
-                    <dd className="text-[length:var(--text-body)]">
-                      {item.href ? (
-                        <a href={item.href} className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
-                          {item.value}
-                        </a>
-                      ) : (
-                        item.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-
-          {/* Submit Action Row */}
-          <div className="flex flex-col-reverse items-stretch gap-[1rem] bg-card p-[clamp(1.25rem,2vw,1.75rem)] lg:col-span-4 lg:row-start-3 lg:flex-row lg:items-center lg:justify-between">
-            {script && <p className="font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">{script}</p>}
-            {form.sent ? (
-              <p role="status" className="font-mono text-[length:var(--text-small)] uppercase text-accent">
-                {successText}
-              </p>
-            ) : (
-              <button
-                type="submit"
-                disabled={form.sending}
-                aria-live="polite"
-                className="btn-primary group shrink-0 w-full lg:w-auto"
-              >
-                <p className="btn-label">
-                  {form.sending ? sendingText : form.failed ? errorText : submitText}
-                </p>
-                <ArrowRight
-                  aria-hidden
-                  className="size-[1.125rem] shrink-0 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-[0.2rem]"
-                  strokeWidth={2}
-                />
-              </button>
-            )}
-          </div>
-        </BlurReveal>
+        {media === "model" && (
+        <div aria-hidden="true" className="relative">
+          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px bg-foreground/10 lg:block" />
+          <div className="pointer-events-none absolute left-0 top-1/2 hidden h-px w-full bg-foreground/10 lg:block" />
+          <div data-model-anchor className="relative mx-auto aspect-[4/5] w-full max-w-[28rem] lg:aspect-auto lg:h-[min(80svh,44rem)] lg:max-w-none" />
+        </div>
+        )}
       </div>
     </section>
   );
-}
+};
+
+export default ContactAnchorDetails;

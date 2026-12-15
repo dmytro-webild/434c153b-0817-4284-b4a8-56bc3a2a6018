@@ -28,7 +28,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Selected Works",
-                  href: "#social"
+                  href: "#profile"
                 },
                 {
                   text: "Visual Worlds",

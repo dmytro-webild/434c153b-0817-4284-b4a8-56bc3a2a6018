@@ -1,7 +1,7 @@
-import { ArrowRight, Check } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import BlurReveal from "@/components/kit/BlurReveal";
+import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -28,157 +28,156 @@ type PricingAxisColumnsProps = {
   className?: string;
 };
 
-const defaultItems: Plan[] = [
-  {
-    name: "Essential",
-    price: "Custom",
-    features: ["15s & 30s Product Spot", "3D Set & Lighting Design", "4K Master Renders"],
-    button: { text: "Get Started", href: "#contact" },
-  },
-  {
-    name: "Cinematic",
-    price: "Custom",
-    features: [
-      "60s Continuous Orbit Spot",
-      "Macro Condensation Pass",
-      "Bespoke Sound Mix",
-      "24h Concept Delivery",
-    ],
-    button: { text: "Select Tier", href: "#contact" },
-  },
-  {
-    name: "Director",
-    price: "Custom",
-    features: ["Full Commercial Campaign", "16:9 & 9:16 Social Cuts", "Original 3D Set Assets"],
-    button: { text: "Contact Studio", href: "#contact" },
-  },
-];
+const EASE = [0.19, 1, 0.22, 1] as const;
 
-export default function PricingAxisColumns({
-  counter = "03 options",
-  title = "Production Tiers",
+const ROWS = ["lg:row-start-1", "lg:row-start-2", "lg:row-start-3", "lg:row-start-4", "lg:row-start-5", "lg:row-start-6"];
+const SPANS = ["", "", "lg:row-span-2", "lg:row-span-3", "lg:row-span-4", "lg:row-span-5", "lg:row-span-6"];
+const LEFT = "lg:col-start-1 lg:items-end lg:self-center lg:text-right";
+const RIGHT = "lg:col-start-3 lg:items-start lg:self-center";
+
+const PricingAxisColumns = ({
+  counter = "03 plans",
+  title = "Ownership",
   script,
-  description = "Select a tailored commercial production package to elevate your product with original scroll-directed 3D sets.",
-  items = defaultItems,
+  ghost,
+  description = "Three ways to own it. Every edition ships with free delivery and personal care.",
+  items = [
+    { name: "Essential", price: "€1,200", features: ["Standard finish", "Two year warranty", "Free delivery"], button: { text: "Choose Essential", href: "#contact" } },
+    { name: "Signature", price: "€2,400", features: ["Four finishes", "Five year warranty", "Personal fitting", "Engraving"], button: { text: "Choose Signature", href: "#contact" } },
+    { name: "Atelier", price: "€4,800", features: ["Custom materials", "Lifetime care", "Studio visit"], button: { text: "Book a visit", href: "#contact" } },
+  ],
   model,
-  media = "model",
+  media = "image",
   ariaLabel,
   className,
-}: PricingAxisColumnsProps) {
+}: PricingAxisColumnsProps) => {
+  const isModel = media === "model";
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const plans = items;
+  const half = Math.ceil(plans.length / 2);
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true, margin: "0px 0px 0px 0px" },
+    transition: { duration: kit.slow, ease: EASE, delay },
+  });
+  const draw = (axis: "x" | "y", delay: number) => ({
+    initial: reduce ? false : axis === "x" ? { scaleX: 0 } : { scaleY: 0 },
+    whileInView: axis === "x" ? { scaleX: 1 } : { scaleY: 1 },
+    viewport: { once: true, margin: "0px 0px -10% 0px" },
+    transition: { duration: 1.6, ease: EASE, delay },
+  });
+
   return (
-    <section
-      aria-label={ariaLabel ?? title ?? "Production Tiers"}
-      {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="mx-auto w-[var(--container)]">
-        {/* Section Header Grid Box */}
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
-          <BlurReveal
-            as="div"
-            className="flex flex-col gap-[0.5rem] bg-background p-[clamp(1.25rem,2vw,1.75rem)] lg:order-2"
-          >
-            <div className="flex items-center gap-[0.6em] font-mono text-[length:var(--text-label)]">
-              <div aria-hidden className="size-[0.45em] shrink-0 bg-accent" />
-              <p className="uppercase leading-[1.15]">{counter}</p>
-            </div>
-            {script && (
-              <p className="pl-[1.05em] font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">
-                {script}
-              </p>
-            )}
-            {description && (
-              <p className="mt-1 font-mono text-[length:var(--text-small)] text-muted-foreground leading-[1.4]">
-                {description}
-              </p>
-            )}
-          </BlurReveal>
-
-          <div className="flex items-center justify-center bg-card p-[clamp(1.5rem,3vw,2.75rem)] lg:col-span-2 lg:order-1">
-            <BlurReveal
-              as="h2"
-              words={title}
-              className="text-balance text-center text-[length:min(var(--text-h1),11cqi)] uppercase leading-[var(--heading-leading)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-            />
-          </div>
-
-          <div className="relative hidden min-h-[8rem] bg-background lg:order-3 lg:block">
-            <div
-              aria-hidden
-              className="absolute right-0 top-0 flex size-11 items-center justify-center border-b border-l border-line bg-card"
+    <section aria-label={ariaLabel ?? title ?? "Pricing"} {...modelChapter(media === "model" ? model : undefined)} className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}>
+      {ghost && (
+        <p aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(var(--section-space)+clamp(3rem,6vw,5rem))] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:calc(var(--text-display)*1.7)] leading-none text-accent/15 [font-family:var(--font-accent)]">
+          {ghost}
+        </p>
+      )}
+      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center">
+        <motion.div {...fade(0)} className="flex items-center justify-center">
+          <svg aria-hidden="true" width="9" height="9" viewBox="0 0 8 8" fill="none" className="text-foreground">
+            <path fill="currentColor" d="M3.5 0h1v8h-1z" />
+            <path fill="currentColor" d="M8 3.5v1H0v-1z" />
+          </svg>
+        </motion.div>
+        {counter && (
+          <motion.p {...fade(0.1)} className="mt-[clamp(0.5rem,0.8vw,0.75rem)] whitespace-nowrap text-[length:var(--text-label)] leading-none text-foreground/40">
+            {counter}
+          </motion.p>
+        )}
+        {script && (
+          <motion.p {...fade(0.1)} className="mt-[clamp(0.75rem,1vw,1rem)] text-[length:var(--text-script)] leading-[0.9] text-accent [font-family:var(--font-accent)]">
+            {script}
+          </motion.p>
+        )}
+        {title && (
+          <div className="-mb-[var(--mask-pad-b,0.15em)] overflow-hidden pb-[var(--mask-pad-b,0.15em)] pt-[var(--mask-pad-t,0px)] [margin-top:calc(clamp(0.875rem,1.1vw,1.25rem)-var(--mask-pad-t,0px))]">
+            <motion.h2
+              initial={reduce ? false : { y: "150%" }}
+              whileInView={{ y: "0%" }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 1.2, ease: EASE }}
+              className="bg-[linear-gradient(90deg,var(--foreground),var(--tint-3))] bg-clip-text text-balance text-center text-[length:min(var(--text-h1),11vw)] font-light leading-[1] [text-transform:var(--display-case,uppercase)] tracking-[0.05em] text-transparent [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
             >
-              <div className="flex size-4 items-center justify-center rounded-full border border-foreground/50">
-                <div className="size-1.5 rounded-full bg-foreground/60" />
-              </div>
-            </div>
-            <div aria-hidden className="absolute bottom-[0.625rem] left-[0.625rem] size-2.5 border-b border-l border-foreground/40" />
-            <div aria-hidden className="absolute bottom-[0.625rem] right-[0.625rem] size-2.5 border-b border-r border-foreground/40" />
+              {title}
+            </motion.h2>
           </div>
-        </div>
+        )}
+        {description && (
+          <motion.p {...fade(0.3)} className="mt-[clamp(1rem,1.4vw,1.25rem)] max-w-[22rem] text-balance text-center text-[length:var(--text-small)] leading-[1.4] text-foreground/50">
+            {description}
+          </motion.p>
+        )}
+      </div>
 
-        {/* Pricing Tiers Grid Cards */}
-        <ul className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((plan, index) => (
-            <BlurReveal
-              as="li"
-              delay={index * 0.1}
-              key={`${plan.name}-${index}`}
-              className="flex min-w-0 flex-col gap-px bg-line"
-            >
-              <div className="relative flex flex-col items-center bg-card px-[clamp(1.25rem,2.5vw,2.25rem)] pb-[clamp(1.5rem,2.5vw,2.25rem)] pt-[clamp(2.5rem,4vw,3.5rem)] text-center">
-                <p className="absolute left-0 top-0 whitespace-nowrap border-b border-r border-line bg-background px-[0.625rem] py-[0.35rem] font-mono text-[length:var(--text-small)] uppercase leading-none">
-                  0{index + 1} / TIER
-                </p>
-                <div aria-hidden className="absolute right-[0.625rem] top-[0.625rem] size-2.5 border-r border-t border-foreground/40" />
+      <div className="relative mt-[clamp(1.5rem,3vw,3rem)]">
+        {isModel && (
+          <>
+            <motion.div aria-hidden="true" {...draw("y", 0.1)} className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px origin-top bg-foreground/10 lg:block" />
+            <motion.div aria-hidden="true" {...fade(0.3)} className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
+              <div className="absolute left-1/2 top-[clamp(11rem,17vw,17rem)] h-px w-[200vmax] -translate-x-1/2 rotate-[24deg] bg-foreground/[0.06]" />
+              <div className="absolute left-1/2 top-[clamp(11rem,17vw,17rem)] h-px w-[200vmax] -translate-x-1/2 -rotate-[24deg] bg-foreground/[0.06]" />
+            </motion.div>
+          </>
+        )}
 
-                <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.15] [overflow-wrap:anywhere]">
-                  {plan.name}
-                </p>
-                <div className="mt-[clamp(0.75rem,1.2vw,1.125rem)] flex flex-wrap items-baseline justify-center gap-x-[0.5rem] gap-y-[0.25rem]">
-                  <p className="whitespace-nowrap text-[length:var(--text-h1)] leading-[var(--heading-leading)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
-                    {plan.price}
-                  </p>
-                  {plan.period && (
-                    <p className="whitespace-nowrap font-mono text-[length:var(--text-small)] text-muted-foreground">
-                      {plan.period}
-                    </p>
-                  )}
+        <div className={cn("relative mx-auto grid w-[var(--container)] grid-cols-1", isModel ? "lg:grid-cols-[minmax(0,1fr)_clamp(16rem,30vw,30rem)_minmax(0,1fr)]" : "lg:auto-cols-fr lg:grid-flow-col")}>
+          {isModel && (
+            <>
+              <motion.div aria-hidden="true" {...draw("x", 0.2)} className="pointer-events-none absolute left-1/2 top-[clamp(11rem,17vw,17rem)] hidden h-px w-screen -translate-x-1/2 bg-foreground/10 lg:block" />
+              <div data-model-anchor className={cn("relative mx-auto aspect-[4/5] h-[clamp(18rem,80vw,26rem)] lg:col-start-2 lg:row-start-1 lg:h-[clamp(22rem,34vw,34rem)] lg:self-center", SPANS[half])} />
+            </>
+          )}
+          {plans.map((plan, index) => {
+            const left = isModel && index < half;
+            const slot = isModel
+              ? cn(left ? LEFT : RIGHT, ROWS[left ? index : index - half])
+              : "lg:border-l lg:border-t lg:px-[clamp(1.25rem,2.5vw,2.5rem)] lg:py-[clamp(2rem,3vw,3rem)] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0";
+            return (
+              <motion.div
+                key={index}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px 0px 0px" }}
+                transition={{ duration: kit.slow, ease: EASE, delay: 0.1 + index * 0.06 }}
+                className={cn("flex min-w-0 flex-col items-start border-t border-foreground/15 py-[clamp(1.75rem,6vw,2.25rem)] lg:border-t-0 lg:py-[clamp(0.75rem,1.5vw,1.5rem)]", slot)}
+              >
+                <div className={cn("flex items-center gap-[clamp(0.75rem,1vw,1rem)]", left && "lg:flex-row-reverse")}>
+                  {isModel && <div aria-hidden="true" className="hidden h-px w-[clamp(2rem,5vw,5rem)] bg-foreground/25 lg:block" />}
+                  <div className="flex gap-[0.25em] text-[length:var(--text-label)] leading-none text-foreground/40">
+                    <p aria-hidden="true">{String(index + 1).padStart(2, "0")} /</p>
+                    <p>{plan.name}</p>
+                  </div>
                 </div>
-              </div>
-
-              <ul className="flex flex-1 flex-col bg-card px-[clamp(0.875rem,1.4vw,1.25rem)] py-[clamp(0.25rem,0.6vw,0.5rem)]">
-                {(plan.features ?? []).map((feature, featureIndex) => (
-                  <li
-                    key={`${feature}-${featureIndex}`}
-                    className={cn(
-                      "flex items-center gap-[0.75rem] py-[clamp(0.625rem,1vw,0.875rem)]",
-                      featureIndex > 0 && "border-t border-line"
-                    )}
-                  >
-                    <Check aria-hidden className="size-[1rem] shrink-0 text-accent" strokeWidth={2.75} />
-                    <p className="min-w-0 text-[length:var(--text-body)] leading-[1.35] [overflow-wrap:anywhere]">
-                      {feature}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              {plan.button && (
-                <div className="bg-card p-[clamp(0.875rem,1.4vw,1.25rem)]">
-                  <a href={plan.button.href} className="btn-primary group w-full justify-between">
+                <div className={cn("mt-[clamp(0.875rem,1.2vw,1.125rem)] flex flex-wrap items-baseline gap-x-[0.5rem] gap-y-1", left && "lg:flex-row-reverse")}>
+                  <p className="whitespace-nowrap text-[length:clamp(2.5rem,4.1667vw,4.5rem)] font-light leading-[0.9] tracking-[0.02em] [font-family:var(--font-heading)]">{plan.price}</p>
+                  {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/40">{plan.period}</p>}
+                </div>
+                {plan.description && <p className="mt-[clamp(0.875rem,1.2vw,1rem)] max-w-[15rem] text-balance text-[length:max(0.75rem,0.8333vw)] leading-[1.25] text-foreground/40">{plan.description}</p>}
+                {plan.features && plan.features.length > 0 && (
+                  <ul className="mt-[clamp(1rem,1.4vw,1.25rem)] flex flex-col gap-[0.375rem]">
+                    {plan.features.map((feature, fi) => (
+                      <li key={fi} className="text-[length:max(0.75rem,0.8333vw)] leading-[1.25] [overflow-wrap:anywhere]">
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {plan.button && (
+                  <a href={plan.button.href} className="btn-link mt-[clamp(1.25rem,1.8vw,1.75rem)]">
                     <p className="btn-label">{plan.button.text}</p>
-                    <ArrowRight
-                      aria-hidden
-                      className="size-[1.125rem] shrink-0 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-[0.2rem]"
-                      strokeWidth={2}
-                    />
                   </a>
-                </div>
-              )}
-            </BlurReveal>
-          ))}
-        </ul>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default PricingAxisColumns;

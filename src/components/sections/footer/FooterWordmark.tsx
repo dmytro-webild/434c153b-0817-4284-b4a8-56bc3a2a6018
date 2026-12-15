@@ -1,14 +1,14 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useRef } from "react";
+import { useFitWidth } from "@/components/kit/useFitWidth";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import BlurReveal from "@/components/kit/BlurReveal";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
-import { useFitWidth } from "@/components/kit/useFitWidth";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type FooterLink = { text: string; href: string };
+
 type FooterColumn = { title: string; links: FooterLink[] };
 
 type FooterWordmarkProps = {
@@ -21,195 +21,99 @@ type FooterWordmarkProps = {
   className?: string;
 };
 
-const defaultColumns: FooterColumn[] = [
-  {
-    title: "Production",
-    links: [
-      { text: "Selected Works", href: "#social" },
-      { text: "Visual Worlds", href: "#parts" },
-      { text: "Production Journey", href: "#process" },
-    ],
-  },
-  {
-    title: "Studio",
-    links: [
-      { text: "Commercial Rates", href: "#pricing" },
-      { text: "Submit Inquiry", href: "#contact" },
-    ],
-  },
-  {
-    title: "Connect",
-    links: [
-      { text: "hello@creative.digimade.tech", href: "mailto:hello@creative.digimade.tech" },
-      { text: "Instagram", href: "#" },
-      { text: "LinkedIn", href: "#" },
-    ],
-  },
-];
+const ease: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
 
-const defaultBottomLinks: FooterLink[] = [
-  { text: "© 2026 DigiMade Creative", href: "#hero" },
-  { text: "Privacy Policy", href: "#" },
-  { text: "Terms of Service", href: "#" },
-];
-
-export default function FooterWordmark({
-  title = "DIGIMADE CREATIVE",
-  columns = defaultColumns,
-  bottomLinks = defaultBottomLinks,
+const FooterWordmark = ({
+  title = "FS 60P",
+  columns = [],
+  bottomLinks = [],
   model,
-  media = "image",
+  media = "model",
   fit = false,
   className,
-}: FooterWordmarkProps) {
+}: FooterWordmarkProps) => {
   const reduce = useReducedMotion();
-  const markRef = useRef<HTMLHeadingElement>(null);
-  const wordRef = useRef<HTMLDivElement>(null);
-
-  useFitWidth(markRef, wordRef, title, fit);
-
-  useEffect(() => {
-    const mark = markRef.current;
-    const word = wordRef.current;
-    if (!mark || !word) return;
-    const adjustFont = () => {
-      mark.style.fontSize = "100px";
-      const style = getComputedStyle(mark);
-      const room = mark.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      const size = Math.min(window.innerWidth * 0.18, room / Math.max(word.scrollWidth / 100, 0.01));
-      mark.style.fontSize = `${Math.floor(size)}px`;
-    };
-    adjustFont();
-    document.fonts?.ready.then(adjustFont);
-    const observer = new ResizeObserver(adjustFont);
-    observer.observe(mark);
-    return () => observer.disconnect();
-  }, [title]);
-
-  let charIndex = 0;
+  const words = title.trim().split(/\s+/);
+  const last = words.length - 1;
+  const wordmark = useRef<HTMLHeadingElement>(null);
+  const wordmarkRow = useRef<HTMLDivElement>(null);
+  useFitWidth(wordmark, wordmarkRow, title, fit);
 
   return (
-    <section
-      aria-label="Footer"
+    <motion.section
+      aria-label={title}
       {...modelChapter(media === "model" ? model : undefined)}
-      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+      initial={reduce ? false : "hidden"}
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.05 }}
+      className={cn("relative overflow-hidden pb-[var(--section-space)] pt-[clamp(2rem,3.6vw,3.25rem)] text-foreground", className)}
     >
-      <div className="mx-auto w-[var(--container)]">
-        {/* Navigation & Brand Grid Cells */}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
-          <div className="relative flex col-span-2 flex-col justify-between bg-card p-[clamp(1.25rem,2.5vw,2.25rem)] lg:col-span-1">
-            <div aria-hidden className="absolute left-2.5 top-2.5 size-2.5 border-l border-t border-accent" />
-            <div aria-hidden className="absolute right-2.5 top-2.5 size-2.5 border-r border-t border-accent" />
-            <div aria-hidden className="absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-accent" />
-            <div aria-hidden className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-accent" />
-            <BlurReveal
-              as="p"
-              className="text-[length:var(--text-h3)] uppercase leading-[0.95] [font-family:var(--font-heading)] [overflow-wrap:anywhere]"
-            >
-              {title}
-            </BlurReveal>
-            <p className="mt-4 font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">
-              Cinematic Commercial Production Studio
-            </p>
-          </div>
-
-          {columns.map((column, index) => (
-            <div
-              key={index}
-              className="flex min-w-0 flex-col gap-[clamp(1rem,1.5vw,1.5rem)] bg-background p-[clamp(1.25rem,2.5vw,2.25rem)]"
-            >
-              <BlurReveal
-                as="p"
-                delay={index * 0.1}
-                className="whitespace-nowrap font-mono text-[length:var(--text-small)] uppercase leading-none text-muted-foreground"
-              >
-                {column.title}
-              </BlurReveal>
-              <BlurReveal as="ul" delay={index * 0.1 + 0.05} className="flex flex-col gap-2.5">
+      {columns.length > 0 && (
+        <motion.nav
+          aria-label={`${title} links`}
+          variants={{ hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0 } }}
+          transition={{ duration: 1, ease }}
+          className="mx-auto mb-[clamp(3rem,7vw,6rem)] mt-[clamp(1rem,3vw,3rem)] grid w-[var(--container)] grid-cols-2 gap-x-[clamp(1rem,2vw,2rem)] gap-y-[clamp(2rem,4vw,3rem)] lg:flex lg:justify-end"
+        >
+          {columns.map((column, columnIndex) => (
+            <div key={columnIndex} className="min-w-0 border-t border-foreground/15 pt-[clamp(0.75rem,1vw,1rem)] lg:w-[12rem]">
+              <p className="mb-[clamp(0.75rem,1.2vw,1.125rem)] text-[length:var(--text-small)] leading-none text-foreground/40">{column.title}</p>
+              <ul className="flex flex-col gap-[0.5rem]">
                 {column.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
-                    <a
-                      href={link.href}
-                      className="text-[length:var(--text-body)] leading-[1.4] transition-opacity duration-[var(--dur-fast)] hover:opacity-50 [overflow-wrap:anywhere]"
-                    >
+                    <a href={link.href} className="text-[length:var(--text-small)] leading-[1.2] text-foreground transition-opacity duration-300 [overflow-wrap:anywhere] hover:opacity-50">
                       {link.text}
                     </a>
                   </li>
                 ))}
-              </BlurReveal>
+              </ul>
             </div>
           ))}
-        </div>
-
-        {/* Animated Dashed Line Accent */}
-        <svg aria-hidden="true" className="my-[clamp(1.5rem,3vw,3rem)] block h-[2px] w-full text-foreground">
-          <line
-            x1="0"
-            y1="1"
-            x2="100%"
-            y2="1"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="20 5"
-            className="[animation:kit-dash-run_5s_linear_infinite] motion-reduce:[animation:none]"
-          />
-        </svg>
-
-        {/* Giant Fitted Brand Wordmark Header */}
-        <motion.h2
-          ref={markRef}
-          aria-label={title}
-          initial={reduce ? false : "hidden"}
-          whileInView="show"
-          viewport={{ once: true }}
-          className="relative flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-line px-[clamp(1.25rem,3vw,3rem)] py-[clamp(2rem,4vw,4rem)] text-[length:var(--text-display)] uppercase leading-[0.9] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-        >
-          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
-            <div className="bg-background" />
-            <div className="bg-background" />
-            <div className="hidden bg-background lg:block" />
-            <div className="hidden bg-background lg:block" />
-          </div>
-
-          <div ref={wordRef} aria-hidden="true" className="relative flex whitespace-nowrap pb-[0.15em] -mb-[0.15em]">
-            {Array.from(title).map((char) => {
-              const key = charIndex++;
+        </motion.nav>
+      )}
+      <h2 ref={wordmark} className={cn("flex w-full px-[clamp(0.5rem,1.4vw,1.25rem)] text-[length:clamp(5rem,24.3vw,21.875rem)] uppercase leading-[0.8] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", fit ? "justify-center" : media === "model" ? "justify-between" : "justify-center gap-x-[0.2em]")}>
+        <div className="sr-only">{title}</div>
+        <div ref={wordmarkRow} aria-hidden="true" className={fit ? "inline-flex gap-x-[0.2em]" : "contents"}>
+        {words.map((word, wordIndex) => (
+          <Fragment key={wordIndex}>
+          {wordIndex === 1 && media === "model" && <div data-model-anchor aria-hidden="true" className="h-[0.95em] w-[0.6em] shrink-0 self-center" />}
+          <div className={cn("flex whitespace-nowrap", wordIndex === last && wordIndex > 0 && "text-foreground/70")}>
+            {fit ? word : [...word].map((char, index) => {
+              const order = words.slice(0, wordIndex).join("").length + index;
               return (
-                <motion.div
-                  key={key}
-                  variants={{ hidden: { opacity: 0, y: "50%" }, show: { opacity: 1, y: 0 } }}
-                  transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94], delay: key * 0.03 }}
-                  className="inline-block whitespace-pre"
-                >
-                  {char}
-                </motion.div>
+                <div key={index} className="-mt-[0.1em] inline-block overflow-hidden pt-[0.1em]">
+                  <motion.div
+                    className="inline-block"
+                    variants={{ hidden: { x: "-100%", opacity: 0 }, shown: { x: "0%", opacity: 1 } }}
+                    transition={{ duration: 1, ease, delay: order * 0.05 }}
+                  >
+                    {char}
+                  </motion.div>
+                </div>
               );
             })}
           </div>
-
-          <div aria-hidden className="absolute left-2.5 top-2.5 size-2 bg-accent" />
-          <div aria-hidden className="absolute right-2.5 top-2.5 size-2 bg-accent" />
-          <div aria-hidden className="absolute bottom-2.5 left-2.5 size-2 bg-accent" />
-          <div aria-hidden className="absolute bottom-2.5 right-2.5 size-2 bg-accent" />
-        </motion.h2>
-
-        {/* Legal & Bottom Links */}
-        {bottomLinks.length > 0 && (
-          <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-wrap items-center justify-between gap-4 font-mono text-[length:var(--text-small)] uppercase text-muted-foreground">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {bottomLinks.map((link, index) => (
-                <li key={index}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-foreground">
-                    {link.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-
-      <style>{"@keyframes kit-dash-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}"}</style>
-    </section>
+          </Fragment>
+        ))}
+        </div>
+      </h2>
+      {bottomLinks.length > 0 && (
+        <motion.ul
+          variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+          transition={{ duration: 1, ease, delay: 0.2 }}
+          className="mx-auto mt-[clamp(1.5rem,3vw,2.5rem)] flex w-[var(--container)] flex-wrap gap-x-[clamp(1rem,2vw,2rem)] gap-y-[0.5rem] text-[length:var(--text-small)] leading-none text-foreground/40"
+        >
+          {bottomLinks.map((link, index) => (
+            <li key={index}>
+              <a href={link.href} className="whitespace-nowrap transition-colors duration-300 hover:text-foreground">
+                {link.text}
+              </a>
+            </li>
+          ))}
+        </motion.ul>
+      )}
+    </motion.section>
   );
-}
+};
+
+export default FooterWordmark;
